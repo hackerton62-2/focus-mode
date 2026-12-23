@@ -1,0 +1,116 @@
+# build/payload.zip의 앱 코드로 윈도우 설치 파일과 확장 zip을 만들고, 깨끗한 윈도우에 깔아 켜 본 뒤 릴리스에 올린다.
+# 시험이 하나라도 안 되면 릴리스는 바뀌지 않는다.
+name: installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['build/**', '.github/workflows/installer.yml']
+permissions:
+  contents: write
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install uv
+      - name: 설치 파일 만들기
+        run: ./build/pack.ps1
+
+      - name: 한글 폴더에 설치하고 켜기
+        timeout-minutes: 10
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\한글 이름\FocusMode"
+          "APP_DIR=$app" >> $env:GITHUB_ENV
+          $time = Measure-Command { Start-Process "$PWD\build\out\focus-mode-setup.exe" -ArgumentList '/S', "/D=$app" -Wait }
+          "설치에 걸린 시간: $($time.TotalSeconds)초"
+          Test-Path "$app\FocusMode.exe"
+          # 파이썬과 노드가 없는 노트북처럼 윈도우 기본 경로만 남긴다
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
+          Push-Location "$app\resources\app\ai"
+          & .\python\python.exe -X utf8 -c "import camera, model, mediapipe as mp; from mediapipe.tasks.python import vision, BaseOptions; vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_buffer=camera._model()))); print('face ok'); import onnxruntime; print(onnxruntime.get_available_providers()); from pathlib import Path; print(model.WEIGHTS.exists())"
+          if ($LASTEXITCODE) { exit 1 }
+          Pop-Location
+          Start-Process "$app\FocusMode.exe" -ArgumentList '--log' -RedirectStandardOutput "$env:RUNNER_TEMP\app.log" -RedirectStandardError "$env:RUNNER_TEMP\app-error.log"
+          foreach ($port in 17600, 17601) {
+            $ok = $false
+            foreach ($i in 1..90) { if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) { $ok = $true; break }; Start-Sleep 1 }
+            "포트 ${port}: $ok ($i 초)"
+            if (-not $ok) { exit 1 }
+          }
+
+      - name: 올라마를 깔고 확장까지 이어지는지 보기
+        timeout-minutes: 25
+        run: |
+          curl.exe -sSL -o "$env:RUNNER_TEMP\OllamaSetup.exe" https://ollama.com/download/OllamaSetup.exe
+          "OllamaSetup.exe: $((Get-Item "$env:RUNNER_TEMP\OllamaSetup.exe").Length)"
+          Start-Process "$env:RUNNER_TEMP\OllamaSetup.exe" -ArgumentList '/VERYSILENT', '/NORESTART' -Wait
+          foreach ($i in 1..60) { if (Get-NetTCPConnection -State Listen -LocalPort 11434 -ErrorAction SilentlyContinue) { break }; Start-Sleep 1 }
+          "올라마가 저절로 켜졌는지: $([bool](Get-NetTCPConnection -State Listen -LocalPort 11434 -ErrorAction SilentlyContinue))"
+          Expand-Archive "$PWD\build\out\focus-mode-extension.zip" "$env:RUNNER_TEMP\focus-mode-extension"
+          New-Item -ItemType Directory "$env:RUNNER_TEMP\check", "$env:RUNNER_TEMP\pictures" | Out-Null
+          Copy-Item build\check.mjs "$env:RUNNER_TEMP\check"
+          Push-Location "$env:RUNNER_TEMP\check"
+          npm init -y | Out-Null
+          npm install --no-fund --no-audit playwright
+          npx playwright install chromium
+          node check.mjs "$env:RUNNER_TEMP\focus-mode-extension" "$env:APPDATA\focus-mode-desktop\ai.log" "$env:RUNNER_TEMP\pictures"
+          if ($LASTEXITCODE) { exit 1 }
+          Pop-Location
+          curl.exe -s http://127.0.0.1:11434/api/tags
+
+      - name: 화면 찍기
+        if: always()
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\pictures" | Out-Null
+          (New-Object -ComObject Shell.Application).MinimizeAll()
+          $app = Get-Process FocusMode | Where-Object MainWindowHandle -ne 0 | Select-Object -First 1
+          (New-Object -ComObject WScript.Shell).AppActivate($app.Id)
+          Start-Sleep 3
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $size = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $image = New-Object System.Drawing.Bitmap $size.Width, $size.Height
+          [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+          $image.Save("$env:RUNNER_TEMP\pictures\screen.png")
+
+      - name: 창을 닫으면 모두 꺼지는지 보기
+        run: |
+          Get-Process FocusMode | Where-Object MainWindowHandle -ne 0 | ForEach-Object { $_.CloseMainWindow() }
+          Start-Sleep 8
+          $left = Get-Process FocusMode, pythonw -ErrorAction SilentlyContinue
+          $left
+          if ($left) { exit 1 }
+          Get-ChildItem "$env:USERPROFILE\Desktop", "$env:PUBLIC\Desktop" -Filter *.lnk | Select-Object Name
+
+      - name: 기록
+        if: always()
+        run: |
+          Get-Content "$env:RUNNER_TEMP\app.log", "$env:RUNNER_TEMP\app-error.log", "$env:APPDATA\focus-mode-desktop\ai.log" -Encoding utf8 -ErrorAction SilentlyContinue
+          Get-ChildItem build\out -File -ErrorAction SilentlyContinue | Get-FileHash | Format-List
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+
+      - name: 릴리스에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = 'build\out\focus-mode-setup.exe', 'build\out\focus-mode-extension.zip'
+          gh release view v0.1.0 *> $null
+          if ($LASTEXITCODE) { gh release create v0.1.0 --target $env:GITHUB_SHA --title '집중 모드 0.1.0' --notes '설치 방법은 https://hackerton62-2.github.io/focus-mode/ 에 있습니다.' @files }
+          else { gh release upload v0.1.0 --clobber @files }
+          exit $LASTEXITCODE
