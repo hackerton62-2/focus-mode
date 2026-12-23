@@ -11,22 +11,24 @@
 </head>
 <body>
 <header class="wrap top">
-  <a class="name" href="#"><img src="icon.svg" alt="" width="32" height="32">집중 모드</a>
-  <nav><a href="#sites">되는 사이트</a><a href="#files">받을 파일</a><a href="#steps">설치 순서</a><a href="#help">안 될 때</a></nav>
+  <a class="name" href="#"><img src="icon.svg" alt="" width="28" height="28">집중 모드</a>
+  <p class="soft">윈도우 10, 11(64비트)과 크롬에서 씁니다</p>
 </header>
 
-<main>
-<section class="wrap hero">
+<main class="wrap">
+<section class="hero">
   <div class="lead">
     <h1>과제하려고 켠 화면에 필요한 것만 남깁니다</h1>
-    <p>카메라로 어느 쪽을 보는지 알아내, 광고와 추천 영상을 가리고 안 보는 창을 어둡게 합니다. 윈도우 앱과 크롬 확장이 함께 움직입니다.</p>
+    <p>카메라로 어느 쪽을 보는지 알아내, 광고와 추천 영상을 가리고 안 보는 창을 어둡게 합니다.</p>
     <div class="actions">
       <a class="button main" data-file="app"><b>앱 받기</b><span data-size="app"></span></a>
       <a class="button" data-file="extension"><b>확장 받기</b><span data-size="extension"></span></a>
     </div>
-    <p class="soft">윈도우 10, 11(64비트)과 크롬에서 씁니다. 맥과 휴대폰에는 설치되지 않습니다.</p>
+    <table>
+      <thead><tr><th>인터넷 속도</th><th>50Mbps</th><th>100Mbps</th><th>500Mbps</th></tr></thead>
+      <tbody><tr id="times"></tr></tbody>
+    </table>
   </div>
-
   <figure class="demo">
     <div class="screen" id="screen" data-look="right">
       <div class="win left" data-side="left" tabindex="0" role="button" aria-label="왼쪽 영상 창 보기">
@@ -52,79 +54,59 @@
           <strong>교착 상태의 네 조건</strong>
           <p>자원을 한 번에 하나의 프로세스만 쓸 수 있으면 상호 배제라고 한다.</p>
           <p class="mark"><em>아까 여기까지 봤어요</em>자원을 가진 채 다른 자원을 기다리면 점유와 대기가 성립한다.</p>
-          <p>이미 준 자원을 강제로 빼앗을 수 없으면 비선점이다. 서로가 가진 자원을 둥글게 기다리면 순환 대기다.</p>
+          <p>이미 준 자원을 강제로 빼앗을 수 없으면 비선점이다.</p>
         </div>
       </div>
     </div>
-    <figcaption>마우스를 다른 창으로 옮겨 보세요. 실제로는 시선을 따라 바뀝니다. 화면은 예시입니다.</figcaption>
+    <figcaption>마우스를 다른 창으로 옮겨 보세요. 실제로는 시선을 따라 바뀝니다. 예시 화면입니다.</figcaption>
   </figure>
 </section>
 
-<section class="wrap" id="sites">
-  <h2>지금 정리되는 사이트</h2>
-  <p class="soft">지금은 아래 네 곳까지 됩니다. 설치를 마친 뒤 눌러서 확인해 보세요. 5초쯤 지나면 정리됩니다.</p>
-  <ul class="sites">
-    <li><a href="https://www.youtube.com/watch?v=jPs3n9Vou9c" target="_blank" rel="noopener">유튜브</a><span>영상과 제목이 남고, 추천 영상, 설명, 댓글은 이름만 보입니다.</span></li>
-    <li><a href="https://www.ytn.co.kr/_ln/0102_202407200516156410" target="_blank" rel="noopener">YTN 기사</a><span>제목, 영상, 기사 글이 남고, 광고와 실시간 랭킹은 이름만 보입니다.</span></li>
-    <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><span>대화와 입력창이 남고, 옆 메뉴와 위쪽 버튼은 이름만 보입니다.</span></li>
-    <li><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><span>대화와 입력창이 남고, 옆 메뉴와 위쪽 버튼은 이름만 보입니다.</span></li>
-  </ul>
-  <p class="soft">안 보는 창 어둡게 하기, "아까 여기까지 봤어요", 졸음과 자리 비움 감지는 사이트와 상관없이 됩니다.</p>
-</section>
-
-<section class="wrap" id="files">
-  <h2>받을 파일과 걸리는 시간</h2>
-  <table>
-    <thead><tr><th>파일</th><th>크기</th><th>50Mbps</th><th>100Mbps</th><th>500Mbps</th></tr></thead>
-    <tbody id="sizes"></tbody>
-  </table>
-  <p class="soft">시간은 크기를 인터넷 속도로 나눈 예상값입니다. 강의실 와이파이는 50Mbps보다 느릴 때도 있습니다. 앱을 깔면 디스크를 <span id="disk"></span> 씁니다.</p>
-</section>
-
-<section class="wrap" id="steps">
-  <div class="steps-head"><h2>설치 순서</h2><p class="soft">끝낸 단계를 체크해 두면, 다시 열었을 때 이어서 할 곳을 표시합니다.</p></div>
+<div class="body">
+<section id="steps">
+  <h2>설치 순서</h2>
   <ol class="steps">
-    <li id="step-app">
-      <div class="do"><h3>앱 설치</h3>
-        <ol><li><a data-file="app">focus-mode-setup.exe</a>를 받아 더블클릭합니다.</li>
-        <li>"Windows의 PC 보호" 창이 나오면 <b>추가 정보</b>, <b>실행</b>을 차례로 누릅니다.</li>
-        <li>설치가 끝나면 앱이 저절로 켜집니다. 다음부터는 바탕화면의 <b>집중 모드</b>로 켭니다.</li></ol></div>
-      <p class="why">파란 창은 유료 서명을 하지 않은 프로그램에 윈도우가 띄우는 안내입니다. 파이썬 같은 것은 따로 깔지 않아도 됩니다.</p>
-    </li>
-    <li id="step-gaze">
-      <div class="do"><h3>시선 맞추기</h3>
-        <ol><li>앱이 켜지고 조금 뒤 화면 가득 검은 점이 나옵니다.</li>
-        <li>점이 옮겨 가는 대로 바라봅니다. 앞의 8개는 얼굴도 살짝 돌리고, 뒤의 9개는 눈만 움직입니다.</li></ol></div>
-      <p class="why">40초쯤 걸리고 처음 한 번만 합니다. 카메라가 없으면 마우스가 있는 쪽을 보는 것으로 칩니다.</p>
-    </li>
-    <li id="step-extension">
-      <div class="do"><h3>크롬 확장 넣기</h3>
-        <ol><li><a data-file="extension">focus-mode-extension.zip</a>을 받아 오른쪽 클릭하고 <b>압축 풀기</b>를 누릅니다.</li>
-        <li>크롬 주소창에 <code>chrome://extensions</code><button type="button" id="copy">복사</button>를 붙여 넣습니다.</li>
-        <li>오른쪽 위 <b>개발자 모드</b>를 켭니다.</li>
-        <li><b>압축해제된 확장 프로그램을 로드합니다</b>를 누르고 압축을 푼 폴더를 고릅니다.</li>
-        <li>열려 있던 탭은 새로고침합니다.</li></ol></div>
-      <p class="why">앱 위쪽에 "크롬 연결됨"이 나오면 끝입니다. 크롬이 그 폴더를 계속 읽으니 지우지 마세요.</p>
-    </li>
-    <li id="step-try">
-      <div class="do"><h3>써 보기</h3>
-        <ol><li><a href="#sites">되는 사이트</a> 하나를 열고 5초 둡니다. 가린 곳에 마우스를 올리면 다시 나옵니다.</li>
-        <li>창 두 개를 나란히 두고 한쪽만 10초 봅니다. 안 보는 쪽이 어두워집니다.</li>
-        <li>앱에서 <b>집중 모드</b>를 고르면 더 빨리 가립니다.</li></ol></div>
-      <p class="why">끝낼 때는 앱 창을 닫습니다. 카메라가 꺼지고 크롬도 원래 화면으로 돌아옵니다.</p>
-    </li>
+    <li id="step-app"><h3>앱 설치</h3>
+      <ul><li><a data-file="app">focus-mode-setup.exe</a>를 받아 더블클릭합니다.</li>
+      <li>"Windows의 PC 보호"가 나오면 <b>추가 정보</b>, <b>실행</b>을 누릅니다. 유료 서명이 없어서 나오는 안내입니다.</li>
+      <li>설치가 끝나면 저절로 켜집니다.</li></ul></li>
+    <li id="step-gaze"><h3>시선 맞추기</h3>
+      <ul><li>화면 가득 나오는 검은 점을 따라 봅니다. 처음 한 번, 40초쯤 걸립니다.</li>
+      <li>앞의 8개는 얼굴도 살짝 돌리고, 뒤의 9개는 눈만 움직입니다.</li>
+      <li>카메라가 없으면 마우스를 따라갑니다.</li></ul></li>
+    <li id="step-extension"><h3>크롬 확장 넣기</h3>
+      <ul><li><a data-file="extension">focus-mode-extension.zip</a>을 받아 압축을 풉니다.</li>
+      <li>주소창에 <code>chrome://extensions</code><button type="button" id="copy">복사</button> 를 넣고 오른쪽 위 <b>개발자 모드</b>를 켭니다.</li>
+      <li><b>압축해제된 확장 프로그램을 로드합니다</b>를 누르고 푼 폴더를 고릅니다. 폴더는 지우지 않습니다.</li></ul></li>
+    <li id="step-try"><h3>써 보기</h3>
+      <ul><li>앱에 "크롬 연결됨"이 나오면 <a href="#sites">되는 사이트</a>를 열고 5초 둡니다.</li>
+      <li>창 두 개를 나란히 두고 한쪽만 10초 보면 다른 쪽이 어두워집니다.</li>
+      <li>앱 창을 닫으면 모두 꺼집니다.</li></ul></li>
   </ol>
 </section>
 
-<section class="wrap help" id="help">
+<section id="sites">
+  <h2>지금 되는 사이트</h2>
+  <ul class="sites">
+    <li><a href="https://www.youtube.com/watch?v=jPs3n9Vou9c" target="_blank" rel="noopener">유튜브</a><span>추천 영상, 설명, 댓글을 가림</span></li>
+    <li><a href="https://www.ytn.co.kr/_ln/0102_202407200516156410" target="_blank" rel="noopener">YTN 기사</a><span>광고, 랭킹, 다른 뉴스를 가림</span></li>
+    <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><span>옆 메뉴와 위쪽 버튼을 가림</span></li>
+    <li><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><span>옆 메뉴와 위쪽 버튼을 가림</span></li>
+  </ul>
+  <div class="reason">
+    <h3>왜 네 곳만 되나요?</h3>
+    <p>다른 사이트까지 정리하려면 내 컴퓨터에서 도는 AI가 필요합니다. 그런데 올라마(2.1GB)와 bge-m3 모델(1.2GB)이 너무 커서, 지금은 임시로 정해 둔 사이트만 되게 했습니다.</p>
+    <p>창 어둡게 하기와 졸음 감지는 어느 사이트에서나 됩니다.</p>
+  </div>
+</section>
+</div>
+
+<section class="help" id="help">
   <h2>안 될 때</h2>
-  <dl>
-    <div><dt>앱에 "확장 없음"이 나옵니다</dt><dd>크롬을 켜고 <code>chrome://extensions</code>에서 집중 모드가 켜져 있는지 봅니다. 폴더를 옮겼다면 다시 로드합니다.</dd></div>
-    <div><dt>시선이 엉뚱한 쪽으로 잡힙니다</dt><dd>얼굴을 밝게 하고, 작은 카메라 창을 누른 뒤 <kbd>C</kbd>를 눌러 다시 맞춥니다.</dd></div>
-    <div><dt>페이지가 그대로입니다</dt><dd>탭을 새로고침합니다. YTN은 기사 화면만 정리하고 첫 화면은 그대로 둡니다.</dd></div>
-    <div><dt>지우고 싶습니다</dt><dd>윈도우 설정의 앱 목록에서 집중 모드를 제거하고, 크롬 확장 화면에서도 삭제합니다.</dd></div>
-    <div><dt>다른 사이트도 정리하고 싶습니다</dt><dd>아직 다듬는 중인 기능입니다. <a href="https://ollama.com/download/windows">올라마</a>(2.1GB)를 깔면 앱이 bge-m3 모델(1.2GB)을 저절로 받아, 처음 보는 사이트를 정리하고 관련 있는 탭을 골라 줍니다.</dd></div>
-  </dl>
+  <details><summary>앱에 "확장 없음"이 나옵니다</summary><p>크롬을 켜고 <code>chrome://extensions</code>에서 집중 모드가 켜져 있는지 봅니다. 폴더를 옮겼다면 다시 로드합니다.</p></details>
+  <details><summary>시선이 엉뚱하게 잡힙니다</summary><p>얼굴을 밝게 하고, 작은 카메라 창을 누른 뒤 <kbd>C</kbd>를 눌러 다시 맞춥니다.</p></details>
+  <details><summary>페이지가 그대로입니다</summary><p>설치 전에 열어 둔 탭은 새로고침합니다. YTN은 기사 화면만 정리합니다.</p></details>
+  <details><summary>지우고 싶습니다</summary><p>윈도우 설정의 앱 목록과 크롬 확장 화면에서 집중 모드를 제거합니다. 설치하면 디스크를 <span id="disk"></span> 씁니다.</p></details>
 </section>
 </main>
 

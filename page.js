@@ -1,7 +1,7 @@
 // 크기는 만든 파일에서 잰 값(바이트)이다. 파일을 새로 올리면 여기를 고친다.
 const FILES = {
-  app: { name: '집중 모드 앱', note: '시선 AI가 함께 들어 있음', size: 541608398, url: 'https://github.com/hackerton62-2/focus-mode/releases/latest/download/focus-mode-setup.exe' },
-  extension: { name: '크롬 확장', note: '압축 파일', size: 89404, url: 'https://github.com/hackerton62-2/focus-mode/releases/latest/download/focus-mode-extension.zip' },
+  app: { size: 541611497, url: 'https://github.com/hackerton62-2/focus-mode/releases/latest/download/focus-mode-setup.exe' },
+  extension: { size: 89404, url: 'https://github.com/hackerton62-2/focus-mode/releases/latest/download/focus-mode-extension.zip' },
 }
 const DISK = 1182678896
 const SPEEDS = [50, 100, 500] // Mbps
@@ -19,11 +19,8 @@ for (const link of document.querySelectorAll('[data-file]')) link.href = FILES[l
 for (const place of document.querySelectorAll('[data-size]')) place.textContent = sizeText(FILES[place.dataset.size].size)
 document.querySelector('#disk').textContent = sizeText(DISK)
 
-const cells = (size) => `<td>${sizeText(size)}</td>` + SPEEDS.map((speed) => `<td>${timeText(size, speed)}</td>`).join('')
-const row = ({ name, note, size, url }) => `<tr><td>${url ? `<a href="${url}">${name}</a>` : `<b>${name}</b>`}<small>${note}</small></td>${cells(size)}</tr>`
-const total = (label, files) => `<tr class="sum"><td>${label}</td>${cells(files.reduce((sum, file) => sum + file.size, 0))}</tr>`
-const { app, extension } = FILES
-document.querySelector('#sizes').innerHTML = [row(app), row(extension), total('모두', [app, extension])].join('')
+const all = FILES.app.size + FILES.extension.size
+document.querySelector('#times').innerHTML = '<td>모두 받는 시간(예상)</td>' + SPEEDS.map((speed) => `<td>${timeText(all, speed)}</td>`).join('')
 
 // 보는 창만 밝게
 const screen = document.querySelector('#screen')
