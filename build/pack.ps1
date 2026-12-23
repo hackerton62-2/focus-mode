@@ -46,6 +46,10 @@ Pop-Location
 # 시선 모델은 사용 조건을 함께 넣어야 나눠 줄 수 있다 (비상업용)
 Invoke-WebRequest 'https://huggingface.co/UniGaze/UniGaze-models/resolve/main/LICENSE.txt' -OutFile "$app\ai\models\UniGaze-LICENSE.txt"
 Set-Content -Encoding utf8 "$app\ai\models\NOTICE.txt" "unigaze_b16_joint.safetensors: UniGaze-B/16, https://huggingface.co/UniGaze/UniGaze-models`r`nModelGo BY-NC-RAI 2.0. Non-commercial use only. Not modified. See UniGaze-LICENSE.txt."
+# 앱이 쓰지 않는 것을 빼서 받는 시간을 줄인다
+'tcl', 'include', 'libs', 'Lib\test', 'Lib\idlelib', 'Lib\tkinter', 'Lib\ensurepip', 'Lib\site-packages\pip' |
+  ForEach-Object { Remove-Item -Recurse -Force "$app\ai\python\$_" -ErrorAction SilentlyContinue }
+Get-ChildItem "$app\ai\python" -Recurse -Filter '*.pdb' | Remove-Item
 Get-ChildItem "$app\ai" -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force
 
 # 창을 띄우는 일렉트론
@@ -55,6 +59,7 @@ npm install --no-fund --no-audit "electron@$($desktop.devDependencies.electron)"
 node node_modules/electron/install.js
 Copy-Item -Recurse -Force node_modules\electron\dist\* $stage
 Remove-Item "$stage\resources\default_app.asar" -ErrorAction SilentlyContinue
+Get-ChildItem "$stage\locales" -Exclude 'ko.pak', 'en-US.pak' | Remove-Item
 Rename-Item "$stage\electron.exe" FocusMode.exe
 $icon = "$app\desktop\src\view\icon.ico"
 $hasIcon = Test-Path $icon
@@ -83,6 +88,8 @@ $config = @{
 if ($hasIcon) { $config.win.icon = $icon }
 $config | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8NoBOM builder.json
 @{ name = $desktop.name; version = $desktop.version; description = 'Focus Mode'; author = 'hackerton62-2'; private = $true } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM package.json
+# 가장 세게 묶으면 몇 분 더 걸리는데 크기는 거의 같다. 대부분이 이미 줄지 않는 모델이다
+$env:ELECTRON_BUILDER_COMPRESSION_LEVEL = '5'
 npx electron-builder --win nsis --x64 --prepackaged $stage --config builder.json --publish never
 Pop-Location
 
