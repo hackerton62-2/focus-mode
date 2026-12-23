@@ -23,6 +23,7 @@ h3{font-size:16px;line-height:24px;font-weight:700}
 .button.main{background:var(--ink);border-color:var(--ink);color:#f4f6f8}
 .button.main span{color:#c3cad1}
 .button.main:hover{background:#333b44}
+.both{font-size:14px;margin-top:-4px}
 table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:4px 0;text-align:right;white-space:nowrap}
 th{font-weight:400;color:var(--soft);border-bottom:1px solid var(--line)}
