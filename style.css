@@ -66,6 +66,7 @@ kbd{padding:0 4px;border:1px solid var(--line);border-radius:4px;font:inherit}
 .sites li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .sites a{font-weight:600;white-space:nowrap}.sites span{color:var(--soft);font-size:14px;text-align:right}
 .reason{border-top:1px solid var(--line);padding-top:12px;font-size:14px;display:grid;gap:4px}
+.reason p+h3{margin-top:8px}
 .help{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;padding-block:20px 16px;align-items:start}
 .help h2{grid-column:1/-1}
 details{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
