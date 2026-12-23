@@ -54,7 +54,8 @@ jobs:
         run: |
           curl.exe -sSL -o "$env:RUNNER_TEMP\OllamaSetup.exe" https://ollama.com/download/OllamaSetup.exe
           "OllamaSetup.exe: $((Get-Item "$env:RUNNER_TEMP\OllamaSetup.exe").Length)"
-          Start-Process "$env:RUNNER_TEMP\OllamaSetup.exe" -ArgumentList '/VERYSILENT', '/NORESTART' -Wait
+          # -Wait를 쓰면 설치가 켠 올라마가 꺼질 때까지 기다린다
+          (Start-Process "$env:RUNNER_TEMP\OllamaSetup.exe" -ArgumentList '/VERYSILENT', '/NORESTART' -PassThru).WaitForExit()
           foreach ($i in 1..60) { if (Get-NetTCPConnection -State Listen -LocalPort 11434 -ErrorAction SilentlyContinue) { break }; Start-Sleep 1 }
           "올라마가 저절로 켜졌는지: $([bool](Get-NetTCPConnection -State Listen -LocalPort 11434 -ErrorAction SilentlyContinue))"
           Expand-Archive "$PWD\build\out\focus-mode-extension.zip" "$env:RUNNER_TEMP\focus-mode-extension"
