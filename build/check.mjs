@@ -1,5 +1,6 @@
-// 설치한 앱과 확장 zip이 이어지는지 본다. 깃허브의 윈도우 컴퓨터에서 돈다(.github/workflows/installer.yml).
-// 쓰는 법: node check.mjs <압축 푼 확장 폴더> <AI 기록 파일> <그림을 둘 폴더>
+// 설치한 앱과 확장 zip이 이어지는지 본다. 공개 레포(hackerton62-2/focus-mode)에서 깃허브의 윈도우 컴퓨터로 돈다.
+// 쓰는 법: node check.mjs <extension 또는 model> <압축 푼 확장 폴더> <AI 기록 파일> <그림을 둘 폴더>
+import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
@@ -7,7 +8,7 @@ import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { chromium } from 'playwright'
 
-const [extension, log, pictures] = process.argv.slice(2)
+const [what, extension, log, pictures] = process.argv.slice(2)
 const pages = createServer((request, response) => {
   const title = request.url === '/food' ? '떡볶이 먹방 모음' : '운영체제 7강 교착 상태 정리'
   response.setHeader('content-type', 'text/html; charset=utf-8')
@@ -32,7 +33,23 @@ await (await context.newPage()).goto('http://localhost:5173/food')
 const page = await context.newPage()
 await page.goto('http://localhost:5173/lecture')
 await until('확장이 AI 프로그램에 연결', 90, () => saved().includes('확장이 연결됐어요'))
-await until('bge-m3를 저절로 받고 탭 관련도 계산', 900, () => /탭 관련도 \(할 일/.test(saved()))
-await page.screenshot({ path: join(pictures, 'page.png') })
+if (what === 'extension') {
+  // 앱 창과 크롬이 함께 보이게 찍는다. 탭 줄을 가리는 것은 2초 뒤에 나온다
+  await sleep(8000)
+  capture(join(pictures, 'screen.png'))
+} else {
+  await until('bge-m3를 저절로 받고 탭 관련도 계산', 900, () => /탭 관련도 \(할 일/.test(saved()))
+  console.log(saved().split('\n').filter((line) => /관련도|^ {2}\d\.\d|모델/.test(line)).slice(-6).join('\n'))
+}
 await context.close()
 pages.close()
+
+/** 화면 전체를 그림으로 남긴다 */
+function capture(path) {
+  const script = `Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $size = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    $image = New-Object System.Drawing.Bitmap $size.Width, $size.Height
+    [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
+    $image.Save('${path}')`
+  execFileSync('powershell.exe', ['-NoProfile', '-Command', script], { stdio: 'inherit' })
+}
