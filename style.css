@@ -58,6 +58,10 @@ td small{white-space:normal;display:block;color:var(--soft);font-size:15px}
 tr.sum td{border-bottom:0;font-weight:600}
 td:first-child a,td:first-child b{font-weight:600}
 
+.sites{list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sites li{display:grid;gap:8px;align-content:start;border-top:2px solid var(--marker);padding-top:16px}
+.sites a{font-size:20px;font-weight:600;justify-self:start}.sites span{color:var(--soft);font-size:15px}
+#sites>h2{margin-bottom:8px}
 .steps-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:24px}
 .steps{list-style:none;margin:0;padding:0;counter-reset:step}
 .steps>li{position:relative;counter-increment:step;display:grid;grid-template-columns:40px minmax(0,7fr) minmax(0,4fr) 88px;gap:24px;padding:28px 24px;background:var(--surface);border:1px solid var(--line);margin-top:-1px}
@@ -87,9 +91,11 @@ footer p+p{margin-top:4px}
   .steps>li{grid-template-columns:32px minmax(0,1fr) auto;gap:16px;padding:24px 20px}
   .why{grid-column:2/-1;padding:0}.check{grid-column:3;grid-row:1}
 }
+@media(max-width:960px){.sites{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
+  .sites{grid-template-columns:minmax(0,1fr)}
   body{font-size:16px}.wrap{width:calc(100% - 32px)}
-  nav a:not(:nth-child(2)){display:none}
+  nav a:not(:nth-child(3)){display:none}
   .button{flex:1 1 100%;justify-content:space-between}
   .screen{aspect-ratio:auto;padding:8px}.page{padding:12px;font-size:13px;gap:12px}.page strong{font-size:15px}.video svg{width:calc(100% + 24px);margin:-12px -12px 0}
   .page.text p:last-child{display:none}.mark em{font-size:12px;padding:0 6px}

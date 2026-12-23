@@ -12,7 +12,7 @@
 <body>
 <header class="wrap top">
   <a class="name" href="#"><img src="icon.svg" alt="" width="32" height="32">집중 모드</a>
-  <nav><a href="#files">받을 파일</a><a href="#steps">설치 순서</a><a href="#help">안 될 때</a></nav>
+  <nav><a href="#sites">되는 사이트</a><a href="#files">받을 파일</a><a href="#steps">설치 순서</a><a href="#help">안 될 때</a></nav>
 </header>
 
 <main>
@@ -60,6 +60,18 @@
   </figure>
 </section>
 
+<section class="wrap" id="sites">
+  <h2>지금 정리되는 사이트</h2>
+  <p class="soft">지금은 아래 네 곳까지 됩니다. 설치를 마친 뒤 눌러서 확인해 보세요. 5초쯤 지나면 정리됩니다.</p>
+  <ul class="sites">
+    <li><a href="https://www.youtube.com/watch?v=jPs3n9Vou9c" target="_blank" rel="noopener">유튜브</a><span>영상과 제목이 남고, 추천 영상, 설명, 댓글은 이름만 보입니다.</span></li>
+    <li><a href="https://www.ytn.co.kr/_ln/0102_202407200516156410" target="_blank" rel="noopener">YTN 기사</a><span>제목, 영상, 기사 글이 남고, 광고와 실시간 랭킹은 이름만 보입니다.</span></li>
+    <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><span>대화와 입력창이 남고, 옆 메뉴와 위쪽 버튼은 이름만 보입니다.</span></li>
+    <li><a href="https://gemini.google.com/" target="_blank" rel="noopener">제미나이</a><span>대화와 입력창이 남고, 옆 메뉴와 위쪽 버튼은 이름만 보입니다.</span></li>
+  </ul>
+  <p class="soft">안 보는 창 어둡게 하기, "아까 여기까지 봤어요", 졸음과 자리 비움 감지는 사이트와 상관없이 됩니다.</p>
+</section>
+
 <section class="wrap" id="files">
   <h2>받을 파일과 걸리는 시간</h2>
   <table>
@@ -96,16 +108,10 @@
     </li>
     <li id="step-try">
       <div class="do"><h3>써 보기</h3>
-        <ol><li>유튜브 영상을 열고 5초 둡니다. 추천 영상과 댓글이 이름만 남습니다. 마우스를 올리면 다시 나옵니다.</li>
+        <ol><li><a href="#sites">되는 사이트</a> 하나를 열고 5초 둡니다. 가린 곳에 마우스를 올리면 다시 나옵니다.</li>
         <li>창 두 개를 나란히 두고 한쪽만 10초 봅니다. 안 보는 쪽이 어두워집니다.</li>
         <li>앱에서 <b>집중 모드</b>를 고르면 더 빨리 가립니다.</li></ol></div>
       <p class="why">끝낼 때는 앱 창을 닫습니다. 카메라가 꺼지고 크롬도 원래 화면으로 돌아옵니다.</p>
-    </li>
-    <li id="step-more">
-      <div class="do"><h3>더 하기: 탭 고르기와 처음 보는 사이트</h3>
-        <ol><li><a href="https://ollama.com/download/windows">올라마</a>를 받아 설치합니다.</li>
-        <li>집중 모드 앱을 켜 두면 필요한 모델(bge-m3)을 저절로 받습니다.</li></ol></div>
-      <p class="why">할 일과 관련 있는 탭을 골라 주고, 규칙이 없는 사이트도 정리합니다. 없어도 유튜브, 챗지피티, 제미나이, YTN 정리와 창 어둡게 하기는 됩니다.</p>
     </li>
   </ol>
 </section>
@@ -115,8 +121,9 @@
   <dl>
     <div><dt>앱에 "확장 없음"이 나옵니다</dt><dd>크롬을 켜고 <code>chrome://extensions</code>에서 집중 모드가 켜져 있는지 봅니다. 폴더를 옮겼다면 다시 로드합니다.</dd></div>
     <div><dt>시선이 엉뚱한 쪽으로 잡힙니다</dt><dd>얼굴을 밝게 하고, 작은 카메라 창을 누른 뒤 <kbd>C</kbd>를 눌러 다시 맞춥니다.</dd></div>
-    <div><dt>페이지가 그대로입니다</dt><dd>탭을 새로고침합니다. 첫 화면이나 AI가 확신하지 못한 페이지는 일부러 그대로 둡니다.</dd></div>
+    <div><dt>페이지가 그대로입니다</dt><dd>탭을 새로고침합니다. YTN은 기사 화면만 정리하고 첫 화면은 그대로 둡니다.</dd></div>
     <div><dt>지우고 싶습니다</dt><dd>윈도우 설정의 앱 목록에서 집중 모드를 제거하고, 크롬 확장 화면에서도 삭제합니다.</dd></div>
+    <div><dt>다른 사이트도 정리하고 싶습니다</dt><dd>아직 다듬는 중인 기능입니다. <a href="https://ollama.com/download/windows">올라마</a>(2.1GB)를 깔면 앱이 bge-m3 모델(1.2GB)을 저절로 받아, 처음 보는 사이트를 정리하고 관련 있는 탭을 골라 줍니다.</dd></div>
   </dl>
 </section>
 </main>

@@ -2,8 +2,6 @@
 const FILES = {
   app: { name: '집중 모드 앱', note: '시선 AI가 함께 들어 있음', size: 541608398, url: 'https://github.com/hackerton62-2/focus-mode/releases/latest/download/focus-mode-setup.exe' },
   extension: { name: '크롬 확장', note: '압축 파일', size: 89404, url: 'https://github.com/hackerton62-2/focus-mode/releases/latest/download/focus-mode-extension.zip' },
-  ollama: { name: '올라마', note: '선택. 탭 고르기와 처음 보는 사이트에 필요', size: 2108669680, url: 'https://ollama.com/download/windows' },
-  model: { name: 'bge-m3 모델', note: '선택. 올라마를 깔면 앱이 저절로 받음', size: 1157000000 },
 }
 const DISK = 1182678896
 const SPEEDS = [50, 100, 500] // Mbps
@@ -24,8 +22,8 @@ document.querySelector('#disk').textContent = sizeText(DISK)
 const cells = (size) => `<td>${sizeText(size)}</td>` + SPEEDS.map((speed) => `<td>${timeText(size, speed)}</td>`).join('')
 const row = ({ name, note, size, url }) => `<tr><td>${url ? `<a href="${url}">${name}</a>` : `<b>${name}</b>`}<small>${note}</small></td>${cells(size)}</tr>`
 const total = (label, files) => `<tr class="sum"><td>${label}</td>${cells(files.reduce((sum, file) => sum + file.size, 0))}</tr>`
-const { app, extension, ollama, model } = FILES
-document.querySelector('#sizes').innerHTML = [row(app), row(extension), row(ollama), row(model), total('앱과 확장만', [app, extension]), total('모두', Object.values(FILES))].join('')
+const { app, extension } = FILES
+document.querySelector('#sizes').innerHTML = [row(app), row(extension), total('모두', [app, extension])].join('')
 
 // 보는 창만 밝게
 const screen = document.querySelector('#screen')
